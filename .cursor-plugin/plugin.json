@@ -1,0 +1,38 @@
+{
+  "name": "suprsonic",
+  "version": "1.0.0",
+  "description": "Live web search, pages as Markdown, screenshots, company enrichment, work email finding and verification, transcription and speech for the Cursor agent, through Suprsonic's hosted MCP server on one API key.",
+  "author": {
+    "name": "Suprsonic",
+    "email": "support@suprsonic.ai"
+  },
+  "homepage": "https://suprsonic.ai/mcp",
+  "repository": "https://github.com/founden-bot/suprsonic-cursor-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "web-search",
+    "scraping",
+    "screenshots",
+    "company-enrichment",
+    "email-verification",
+    "transcription",
+    "text-to-speech"
+  ],
+  "logo": "assets/logo.png",
+  "skills": "./skills/",
+  "mcpServers": "mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "SUPRSONIC_API_KEY": {
+        "type": "string",
+        "title": "Suprsonic API key",
+        "description": "Your Suprsonic API key (it starts with omk_). Create one at https://suprsonic.ai/get-api-key?utm_source=cursor-plugin&utm_medium=marketplace (25 free credits once your email is confirmed)."
+      }
+    },
+    "required": [
+      "SUPRSONIC_API_KEY"
+    ]
+  }
+}
