@@ -1,34 +1,16 @@
 # Suprsonic for Cursor
 
-Give Cursor's agent live data from the web and a few media steps, through
-[Suprsonic](https://suprsonic.ai/mcp?utm_source=cursor-plugin&utm_medium=readme)'s hosted MCP server on one API key:
-Google results, pages read as Markdown, screenshots, researched reports, company details, work emails found and
-verified, phone checks, a website's tech stack and WHOIS, transcripts, speech and images.
+Search the web, read a page as Markdown, take screenshots or transcribe a recording from Cursor.
+[Suprsonic](https://suprsonic.ai/mcp?utm_source=cursor-plugin&utm_medium=readme) hosts the MCP server. You can connect it directly today.
 
-The plugin adds:
+## Connect Cursor
 
-- **The Suprsonic MCP server** (`https://suprsonic.ai/v1/mcp`, 26 tools), authenticated with your key.
-- **A skill** (`skills/suprsonic`) that tells the agent which tool fits which job, to start with the cheapest one,
-  and what to do when a call fails.
+[Get a Suprsonic API key](https://suprsonic.ai/get-api-key?utm_source=cursor-plugin&utm_medium=readme).
+Save it when it appears. Eligible new accounts get 25 free credits after email confirmation.
 
-## Set it up
-
-1. Get a key at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=cursor-plugin&utm_medium=readme).
-   It starts with `omk_` and comes with 25 free credits once your email is confirmed. No card is needed.
-2. Install **Suprsonic** from the Cursor Marketplace.
-3. Set the plugin's `SUPRSONIC_API_KEY` variable to your key (Cursor's dashboard, **Plugins**, then **Configure** on
-   Suprsonic). The key is stored by Cursor, never in this repository, and is sent only to `suprsonic.ai`.
-
-Then ask the agent things like:
-
-- "Read the latest Next.js release notes and tell me what changes for our app router code."
-- "Take a screenshot of our deployed /pricing page on mobile width."
-- "What stack does linear.app run on?"
-- "Transcribe this YouTube talk and summarise the parts about caching."
-
-### Without the Marketplace
-
-Add the same server to `.cursor/mcp.json` in a project (or `~/.cursor/mcp.json`) and export `SUPRSONIC_API_KEY`:
+Set `SUPRSONIC_API_KEY` in the environment Cursor starts with. Keep the key out of your repository and chat.
+Add this entry to `.cursor/mcp.json` in a project or `~/.cursor/mcp.json` for all your projects.
+If you have other servers, merge the `suprsonic` entry into your existing `mcpServers` object.
 
 ```json
 {
@@ -41,12 +23,62 @@ Add the same server to `.cursor/mcp.json` in a project (or `~/.cursor/mcp.json`)
 }
 ```
 
+Open Cursor's MCP settings, enable `suprsonic` and ask the agent to do one search.
+
+> Use the Suprsonic search tool once, in serp mode, to find the official MCP specification. Return the first three results with their URLs.
+
+A successful search in that mode costs 1 credit or $0.003 from a prepaid API balance that covers the call.
+
+The [plugin](.cursor-plugin/plugin.json) also includes a [skill](skills/suprsonic/SKILL.md) for choosing tools.
+If you install the plugin from this repository, set its `SUPRSONIC_API_KEY` variable under **Plugins** → **Configure**.
+Use just one connection so the tools appear once.
+
+## Check the connection
+
+Seeing the tool list only confirms that Cursor reached the server. To check the saved key for free, set
+`SUPRSONIC_API_KEY` in your terminal and run this command.
+
+```bash
+curl -sS https://suprsonic.ai/v1/account \
+  -H "Authorization: Bearer ${SUPRSONIC_API_KEY:?Set SUPRSONIC_API_KEY first}"
+```
+
+Check for `success: true` and look under `data` for `credits` and `balance_usd`. Keep this response private.
+A 401 means the server did not accept the key. If you lost the original key, [create a replacement](https://suprsonic.ai/get-api-key?utm_source=cursor-plugin&utm_medium=readme).
+
+To try the same single search from a terminal, run the command below. This is a separate billable call on success.
+
+```bash
+curl -sS https://suprsonic.ai/v1/mcp \
+  -H "Authorization: Bearer ${SUPRSONIC_API_KEY:?Set SUPRSONIC_API_KEY first}" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search","arguments":{"query":"official MCP specification","mode":"serp","num_results":3}}}'
+```
+
+Look for search results in `result.content` and `isError: false`. If the tool reports an error, read its message before retrying.
+If you just paid, check `/v1/account` again before starting another checkout.
+
+## What it costs
+
+Successful calls draw on the account you connected. One-time credit packs never expire.
+The [Starter Pack](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=cursor-plugin&utm_medium=readme) is $9 for 500 credits.
+
+- [Pro Pack](https://suprsonic.ai/get-api-key?buy_pack=pro_99&utm_source=cursor-plugin&utm_medium=readme) costs $99 for 9,000 credits.
+- [Growth Pack](https://suprsonic.ai/get-api-key?buy_pack=volume_250&utm_source=cursor-plugin&utm_medium=readme) costs $250 for 23,000 credits.
+- For calls priced per 1,000, you can fund a prepaid dollar balance
+  ([$100](https://suprsonic.ai/get-api-key?buy_pack=balance_100&utm_source=cursor-plugin&utm_medium=readme),
+  [$250](https://suprsonic.ai/get-api-key?buy_pack=balance_250&utm_source=cursor-plugin&utm_medium=readme) or
+  [$500](https://suprsonic.ai/get-api-key?buy_pack=balance_500&utm_source=cursor-plugin&utm_medium=readme)). Other tools still need credits.
+
+[Compare all packs and rates](https://suprsonic.ai/plans?utm_source=cursor-plugin&utm_medium=readme).
+
 ## Tools
 
 | Tool | What it does |
 |---|---|
 | `search` | Google results (web, News, Scholar, Shopping, Maps places and reviews), or a written answer with citations |
-| `scrape` | Any page as Markdown or HTML, JavaScript-rendered and bot-protected pages included |
+| `scrape` | Read a web page as Markdown or HTML, including pages rendered with JavaScript |
 | `screenshot` | A rendered screenshot of a page |
 | `research` | Multi-step research into a report with its sources |
 | `companies` | A company's details from its domain |
@@ -57,38 +89,12 @@ Add the same server to `.cursor/mcp.json` in a project (or `~/.cursor/mcp.json`)
 | `tts`, `sound-generate` | Speech from text, sound effects |
 | `images`, `bg-remove` | Images from a prompt, backgrounds removed |
 | `documents`, `invoice-parse`, `file-convert` | Structured data from pages and documents, file conversion |
-| `code-execute` | Code run in a sandbox |
+| `code-execute` | Run code in a sandbox. Requires a qualifying paid pack or card-backed plan |
 | `video-info`, `video-download` | A video's details and a download link |
 | `domains` | Domain name ideas checked for availability |
 | `sms` | SMS or WhatsApp messages (the skill has the agent confirm each one with you first) |
 
-The full list with parameters and prices: [suprsonic.ai/llms.txt](https://suprsonic.ai/llms.txt).
-
-## What it costs
-
-A call is charged only when it succeeds, from credits you buy once: no subscription, and credits never expire.
-After the 25 free credits:
-
-- [Pro Pack, $99](https://suprsonic.ai/get-api-key?buy_pack=pro_99&utm_source=cursor-plugin&utm_medium=readme): 9,000 credits.
-- [Growth Pack, $250](https://suprsonic.ai/get-api-key?buy_pack=volume_250&utm_source=cursor-plugin&utm_medium=readme): 23,000 credits.
-- Or a prepaid dollar balance that pays each call at its per-1,000 price
-  ([$100](https://suprsonic.ai/get-api-key?buy_pack=balance_100&utm_source=cursor-plugin&utm_medium=readme),
-  [$250](https://suprsonic.ai/get-api-key?buy_pack=balance_250&utm_source=cursor-plugin&utm_medium=readme),
-  [$500](https://suprsonic.ai/get-api-key?buy_pack=balance_500&utm_source=cursor-plugin&utm_medium=readme)).
-
-Every pack and price: [suprsonic.ai/plans](https://suprsonic.ai/plans?utm_source=cursor-plugin&utm_medium=readme).
-
-## Test it
-
-With `SUPRSONIC_API_KEY` exported, this lists the server's tools (it is the call Cursor makes when the plugin starts):
-
-```bash
-curl -s https://suprsonic.ai/v1/mcp \
-  -H "Authorization: Bearer $SUPRSONIC_API_KEY" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json, text/event-stream" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
-```
+[See tool parameters and prices](https://suprsonic.ai/llms.txt).
 
 ## Support
 
