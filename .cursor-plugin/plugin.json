@@ -1,7 +1,7 @@
 {
   "name": "suprsonic",
   "version": "1.0.0",
-  "description": "Live web search, pages as Markdown, screenshots, company enrichment, work email finding and verification, transcription and speech for the Cursor agent, through Suprsonic's hosted MCP server on one API key.",
+  "description": "26 live tools for Cursor via Suprsonic's hosted MCP server: Google SERP & Maps, anti-bot Markdown scraping, YouTube/TikTok/X video download & subtitles, screenshots, company/email enrichment, PDF OCR, transcription, and speech ($9 Starter Pack or keyless x402/MPP).",
   "author": {
     "name": "Suprsonic",
     "email": "support@suprsonic.ai"
@@ -17,7 +17,11 @@
     "company-enrichment",
     "email-verification",
     "transcription",
-    "text-to-speech"
+    "text-to-speech",
+    "x402",
+    "video-download",
+    "web-scraping",
+    "google-search"
   ],
   "logo": "assets/logo.png",
   "skills": "./skills/",
