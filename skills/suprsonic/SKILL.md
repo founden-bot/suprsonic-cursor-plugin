@@ -53,3 +53,9 @@ Every answer carries `success`, and on failure an `error` with a `title` and a `
 - Otherwise change the request as `error.detail` says; do not retry the same call unchanged.
 
 Never print the API key or send it anywhere except Suprsonic.
+
+## Keyless Pay-Per-Call (x402 & Stripe MPP) & Official Ecosystem
+
+- **Keyless x402 / Stripe MPP MCP Server (26 tools, zero signup):** `POST https://suprsonic.ai/api/pay/mcp` (`initialize` and `tools/list` free; unpaid `tools/call` returns HTTP 402 with Base USDC / Tempo USDC.e pricing from $0.01 to $0.09/call).
+- **Video Download, STT & Subtitles:** `/v1/video/download` (YouTube, TikTok, Reels, X, Facebook -> MP4/MP3/M4A), `/v1/audio/stt` (batch speech-to-text), and `/v1/audio/subtitle` (timed SRT/VTT captions).
+- **Official Ecosystem Integrations:** [Official n8n Verified Node](https://suprsonic.ai/integrations/n8n) | [Official Make.com App](https://suprsonic.ai/integrations/make) | [12 Official Apify Store Actors](https://suprsonic.ai/integrations/apify) | [Plans & $9 Starter Pack](https://suprsonic.ai/plans).
