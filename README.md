@@ -61,7 +61,7 @@ If you just paid, check `/v1/account` again before starting another checkout.
 
 ## What it costs
 
-Successful calls draw on the account you connected. One-time credit packs never expire.
+Successful calls draw on the account you connected. One-time credit packs are valid for 12 months.
 The [Starter Pack](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=cursor-plugin&utm_medium=readme) is $9 for 500 credits.
 
 - [Pro Pack](https://suprsonic.ai/get-api-key?buy_pack=pro_99&utm_source=cursor-plugin&utm_medium=readme) costs $99 for 9,000 credits.

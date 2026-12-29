@@ -48,7 +48,7 @@ Every answer carries `success`, and on failure an `error` with a `title` and a `
   with `omk_`; a new one comes from https://suprsonic.ai/get-api-key?utm_source=cursor-plugin&utm_medium=skill).
 - The account is out of credits: say so, and give the link to add credits once, with no subscription:
   https://suprsonic.ai/get-api-key?buy_pack=pro_99&utm_source=cursor-plugin&utm_medium=skill&utm_campaign=out_of_credits
-  (the Pro Pack, 9,000 credits that never expire; https://suprsonic.ai/plans lists every pack).
+  (the Pro Pack, 9,000 credits, valid for 12 months; https://suprsonic.ai/plans lists every pack).
 - A rate limit: wait the seconds the error names, then retry once.
 - Otherwise change the request as `error.detail` says; do not retry the same call unchanged.
 
