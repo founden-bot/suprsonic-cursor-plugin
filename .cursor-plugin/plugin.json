@@ -1,7 +1,7 @@
 {
   "name": "suprsonic",
-  "version": "1.0.0",
-  "description": "26 live tools for Cursor via Suprsonic's hosted MCP server: Google SERP & Maps, anti-bot Markdown scraping, YouTube/TikTok/X video download & subtitles, screenshots, company/email enrichment, PDF OCR, transcription, and speech ($9 Starter Pack or keyless x402/MPP).",
+  "version": "1.1.0",
+  "description": "29 live tools for Cursor via Suprsonic's hosted MCP server plus a 1-line drop-in API migration skill for SerpAPI, Tavily, Firecrawl, ZeroBounce, BuiltWith, and PDL ($9 Starter Pack, $29/mo Pro trial, or keyless x402/MPP).",
   "author": {
     "name": "Suprsonic",
     "email": "support@suprsonic.ai"
@@ -11,32 +11,15 @@
   "license": "MIT",
   "keywords": [
     "mcp",
+    "cursor",
     "web-search",
     "scraping",
     "screenshots",
+    "serpapi-alternative",
+    "tavily-alternative",
+    "firecrawl-alternative",
     "company-enrichment",
     "email-verification",
-    "transcription",
-    "text-to-speech",
-    "x402",
-    "video-download",
-    "web-scraping",
-    "google-search"
-  ],
-  "logo": "assets/logo.png",
-  "skills": "./skills/",
-  "mcpServers": "mcp.json",
-  "variables": {
-    "type": "object",
-    "properties": {
-      "SUPRSONIC_API_KEY": {
-        "type": "string",
-        "title": "Suprsonic API key",
-        "description": "Your Suprsonic API key (it starts with omk_). Create one at https://suprsonic.ai/get-api-key?utm_source=cursor-plugin&utm_medium=marketplace (25 free credits once your email is confirmed)."
-      }
-    },
-    "required": [
-      "SUPRSONIC_API_KEY"
-    ]
-  }
+    "transcription"
+  ]
 }
