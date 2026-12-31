@@ -1,7 +1,7 @@
 {
   "name": "suprsonic",
-  "version": "1.1.0",
-  "description": "29 live tools for Cursor via Suprsonic's hosted MCP server plus a 1-line drop-in API migration skill for SerpAPI, Tavily, Firecrawl, ZeroBounce, BuiltWith, and PDL ($9 Starter Pack, $29/mo Pro trial, or keyless x402/MPP).",
+  "version": "1.2.0",
+  "description": "Live web research and anti-bot Markdown scraping, voice/TTS and transcription, studio image generation, and real-time email verification via one-click OAuth 2.1 remote MCP on one pay-per-use credit balance (25 free credits on email confirmation, $9 packs, no subscription).",
   "author": {
     "name": "Suprsonic",
     "email": "support@suprsonic.ai"
@@ -11,15 +11,19 @@
   "license": "MIT",
   "keywords": [
     "mcp",
+    "oauth",
+    "grok",
     "cursor",
     "web-search",
-    "scraping",
-    "screenshots",
-    "serpapi-alternative",
-    "tavily-alternative",
-    "firecrawl-alternative",
-    "company-enrichment",
+    "web-scraping",
+    "deep-research",
+    "text-to-speech",
+    "voice",
+    "transcription",
+    "image-generation",
     "email-verification",
-    "transcription"
-  ]
+    "company-enrichment",
+    "screenshots"
+  ],
+  "logo": "assets/logo.png"
 }

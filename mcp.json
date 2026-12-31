@@ -1,10 +1,9 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "suprsonic": {
-      "url": "https://suprsonic.ai/v1/mcp",
-      "headers": {
-        "Authorization": "Bearer ${SUPRSONIC_API_KEY}"
-      }
+      "type": "streamable-http",
+      "url": "https://suprsonic.ai/v1/mcp"
     }
   }
 }

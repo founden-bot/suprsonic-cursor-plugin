@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "suprsonic",
+  "version": "1.2.0",
+  "description": "Live web research and anti-bot scraping, voice/TTS and transcription, image generation, and real-time email verification in one OAuth 2.1 remote MCP plugin. Every tool states its credit cost upfront, failed calls cost 0 credits, and check_balance returns 1-click refill links in chat.",
+  "author": {
+    "name": "Suprsonic",
+    "email": "support@suprsonic.ai",
+    "url": "https://suprsonic.ai"
+  },
+  "homepage": "https://suprsonic.ai/mcp?utm_source=grok-marketplace&utm_medium=plugin",
+  "repository": "https://github.com/founden-bot/suprsonic-cursor-plugin",
+  "license": "MIT",
+  "keywords": [
+    "web search",
+    "web scraping",
+    "deep research",
+    "markdown scraper",
+    "text to speech",
+    "voiceover",
+    "transcription",
+    "image generation",
+    "background removal",
+    "email verification",
+    "email finder",
+    "company enrichment",
+    "screenshots",
+    "video download",
+    "mcp",
+    "grok",
+    "cursor",
+    "suprsonic"
+  ]
+}
